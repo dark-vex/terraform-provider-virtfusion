@@ -1,18 +1,6 @@
 {
   "version": 1,
   "metadata": {
-    "protocol_versions": ["5.0"]
-  },
-  "providers": {
-    "snowsidejon/virtfusion": {
-      "description": "Terraform provider for VirtFusion API",
-      "source": "github.com/snowsidejon/terraform-provider-virtfusion",
-      "gpg_public_keys": [
-        {
-          "key_id": "485EB74C6A039FC89BE5359DE3A58B345981499F",
-          "ascii_armor": "-----BEGIN PGP PUBLIC KEY BLOCK-----\\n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\\naW3ufRxbBLI=\\n=50ez\\n-----END PGP PUBLIC KEY BLOCK-----"
-        }
-      ]
-    }
+    "protocol_versions": ["6.0"]
   }
 }
