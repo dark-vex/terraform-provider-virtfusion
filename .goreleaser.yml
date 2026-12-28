@@ -1,3 +1,5 @@
+version: 2
+
 project_name: terraform-provider-virtfusion
 
 before:
@@ -18,25 +20,38 @@ builds:
       - arm64
 
 archives:
-  - format: zip
+  - formats:
+      - zip
     # Archive filename must NOT include the leading "v"
     name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
     files:
       - none*
 
 checksum:
+  extra_files:
+    - glob: "terraform-registry-manifest.json"
+      name_template: "terraform-provider-virtfusion_{{ .Version }}_manifest.json"
   # Checksums filename must NOT include the leading "v" (already correct)
   name_template: "terraform-provider-virtfusion_{{ .Version }}_SHA256SUMS"
+  algorithm: sha256
 
-# GPG signing intentionally removed: the fingerprint here was the original
-# upstream maintainer's key (inherited via fork), not one this fork holds
-# the private half of, and no GPG_PRIVATE_KEY secret was ever configured —
-# every release run would have failed at this step even once triggering was
-# fixed. This fork isn't published to the Terraform Registry (see README),
-# so registry-grade signing isn't required. Tracked as a follow-up if that
-# ever changes.
+signs:
+  - artifacts: checksum
+    cmd: gpg
+    signature: "${artifact}.sig"
+    args:
+      - "--batch"
+      - "--local-user"
+      - "{{ .Env.GPG_FINGERPRINT }}"
+      - "--output"
+      - "${signature}"
+      - "--detach-sign"
+      - "${artifact}"
 
 release:
   github:
     owner: dark-vex
     name: terraform-provider-virtfusion
+  extra_files:
+    - glob: "terraform-registry-manifest.json"
+      name_template: "terraform-provider-virtfusion_{{ .Version }}_manifest.json"
